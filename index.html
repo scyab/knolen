@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knölen pitchsajt</title>
+<meta name="claude:search" content="Produktsajt och pitchpresentation för Knölen, en helt vanlig potatis lanserad som premium-device av Skal Holding AB. Tretton sektioner bläddras som slides med piltangenter, mellanslag eller svep. Mörk scen med filmklipp på potatisen i strålkastarljus, en 3D-knöl som förökar sig och graveras med egen text, samt some-kampanj, influencers och återförsäljare. Parodi på en techlansering, landningssida, keynote-deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Plan: en enda mörk scen. En 3D-knöl i strålkastarljus ligger bakom allt och flyttar sig mellan sektionerna;
+   texten är tät, kondenserad grotesk i jätteformat med viskande kursiv serif och mono för specifikationer. */
+:root{--ground:#0a0a0b;--ink:#f2ede4;--mute:#958d7f;--gold:#c9a36a;--sprout:#86a56d;--line:rgba(242,237,228,.16);
+  --disp:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--ground);color:var(--ink);font-family:var(--disp);font-size:clamp(1rem,.55vw + .85rem,1.3rem);line-height:1.45;overflow:hidden;-webkit-font-smoothing:antialiased}
+h1,h2{font-weight:800;font-stretch:75%;line-height:.86;letter-spacing:-.035em;text-wrap:balance;text-transform:uppercase}
+em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--gold)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:.72em;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#gl,#dust,.grain,.spud0{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#gl{z-index:0}#dust{z-index:1;mix-blend-mode:screen}
+.grain{z-index:5;opacity:.11;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.spud0{display:none;z-index:0}
+#photo{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:1;--px:20vw;--py:0vh;--ps:1.05;transform:translate(var(--px),var(--py)) scale(var(--ps));transform-origin:50% 56%;transition:opacity 1.2s ease,transform 1.7s cubic-bezier(.16,1,.3,1);-webkit-mask-image:radial-gradient(ellipse closest-side at 50% 54%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse closest-side at 50% 54%,#000 58%,transparent 100%)}
+#photo img{display:block;width:100%;height:100%;object-fit:cover;animation:drift 24s ease-in-out infinite alternate}
+#vids{position:fixed;inset:0;z-index:0;pointer-events:none}
+#vids video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
+#vids video.m{-webkit-mask-image:radial-gradient(ellipse closest-side at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse closest-side at 50% 52%,#000 62%,transparent 100%)}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media (max-aspect-ratio:9/10){#photo{--px:0vw;--py:-14vh}}
+.no-gl .spud0{display:block;background:radial-gradient(ellipse 22vmin 14vmin at 68% 48%,#d2ae72 0,#8a6a3c 60%,#3a2c18 100%,transparent 101%),radial-gradient(ellipse 50vmin 60vmin at 68% 30%,rgba(242,237,228,.09),transparent 70%)}
+.bar{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;gap:clamp(12px,2vw,28px);padding:clamp(14px,2.4vh,26px) clamp(20px,6vw,96px)}
+.mark{font-weight:800;font-stretch:75%;font-size:1.25em;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.mark sup{font-size:.45em;vertical-align:.9em;color:var(--gold)}
+.bar .by{margin-right:auto}
+.count{font-family:var(--mono);font-size:.8em;font-variant-numeric:tabular-nums;color:var(--mute)}.count b{color:var(--ink);font-weight:500}
+#fs{font-family:var(--mono);font-size:.68em;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:.55em 1.1em}
+#fs:hover{border-color:var(--gold);color:var(--gold)}
+@media (max-width:640px){.bar .by,#fs{display:none}.count{margin-left:auto}}
+</style>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="photo" aria-hidden="true"><img src="knolen.jpg" alt=""></div>
+<div id="vids" aria-hidden="true"></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="spud0" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="bar">
+  <a class="mark" href="#knolen">Knölen<sup>™</sup></a>
+  <span class="by mono">Skal Holding AB</span>
+  <span class="count"><b id="cur">01</b> / <span id="tot">13</span></span>
+  <button id="fs" type="button">Helskärm</button>
+</header>
+
+<style>
+#deck{position:relative;z-index:2;height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline:0}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;position:relative;display:grid;align-content:end;gap:clamp(14px,2.4vh,30px);
+  padding:clamp(76px,12vh,130px) clamp(20px,6vw,96px) clamp(92px,13vh,130px)}
+.slide>*{min-width:0}
+.lead{max-width:34ch;font-size:1.15em;font-weight:300;color:var(--ink)}
+.fine{font-family:var(--mono);font-size:.68em;line-height:1.6;color:var(--mute);max-width:62ch}
+.xl{font-size:clamp(3.2rem,min(15vw,27vh),17rem)}
+.lg{font-size:clamp(2.5rem,min(9.2vw,17vh),10rem)}
+.md{font-size:clamp(2.1rem,min(6.6vw,12vh),7rem)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .04em .1em;margin:-.14em -.04em -.1em}
+.w>span{display:inline-block}
+.pill{display:inline-flex;border:1px solid var(--gold);border-radius:99px;padding:.6em 1.3em;font-family:var(--mono);font-size:.78em;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);justify-self:start;background:rgba(10,10,11,.6)}
+.scrim::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,10,11,.88),rgba(10,10,11,.45) 50%,transparent 82%)}
+.js .w>span{transform:translateY(112%) rotate(5deg);transition:transform 1.1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*55ms + 120ms)}
+.js .on .w>span{transform:none}
+.js .rv{opacity:0;transform:translateY(26px);filter:blur(10px);transition:opacity .9s ease,transform 1s cubic-bezier(.16,1,.3,1),filter .9s ease;transition-delay:calc(var(--d,0)*110ms + 350ms)}
+.js .on .rv{opacity:1;transform:none;filter:none}
+</style>
+<main id="deck" tabindex="0" aria-label="Pitch i tretton sektioner. Bläddra med piltangenterna.">
+
+<style>
+#knolen .lead{max-width:26ch}
+.keys{display:flex;align-items:center;gap:.7em;flex-wrap:wrap}
+.keys kbd{font-family:var(--mono);font-size:.75em;border:1px solid var(--line);border-radius:6px;padding:.3em .65em;color:var(--ink)}
+</style>
+<section class="slide" id="knolen" data-name="Knölen">
+  <p class="mono rv">Skal Holding AB presenterar</p>
+  <h1 class="xl" data-split>Knölen<em>™</em></h1>
+  <p class="lead rv" style="--d:1">Världens första helt offline premium-device. Formad under tusentals år. <em>Av ingen.</em></p>
+  <p class="keys mono rv" style="--d:2"><kbd>←</kbd><kbd>→</kbd><span>eller mellanslag bläddrar</span></p>
+</section>
+
+<section class="slide" id="mandagar" data-name="Måndagar" data-v="v-entre" data-vx="22" data-vs="1.25" data-vm>
+  <p class="mono rv">The Challenge</p>
+  <h2 class="lg" data-split>Vi har tänkt<br>på <em>måndagar.</em></h2>
+  <p class="lead rv" style="--d:1">Människor hatar måndagar och älskar sina mobiler. Vi ser ingen målkonflikt i det, bara ett white space.</p>
+  <p class="fine rv" style="--d:2">Human truth: ingen behöver produkten. Det gäller även det mesta i vår portfolio, och den har vunnit priser.</p>
+</section>
+
+<style>
+#specifikationer{justify-items:end}
+#specifikationer h2{font-size:clamp(1.8rem,min(4.4vw,8vh),4.4rem)}
+#specifikationer::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,rgba(10,10,11,.92) 30%,rgba(10,10,11,.5) 55%,transparent 75%)}
+#specifikationer>*{width:min(100%,46rem)}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.specs>div{padding:clamp(10px,1.8vh,20px) clamp(8px,1vw,18px) clamp(10px,1.8vh,20px) 0;border-bottom:1px solid var(--line)}
+.specs b{display:block;font-weight:800;font-stretch:75%;font-size:clamp(2rem,min(4.6vw,8.5vh),4.6rem);line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.specs b small{font-size:.42em;font-weight:500;color:var(--gold);letter-spacing:0}
+.specs span{display:block;margin-top:.5em}
+.specs i{display:block;font-family:var(--serif);font-size:.95em;color:var(--mute);margin-top:.15em}
+@media (max-width:700px){.specs{grid-template-columns:repeat(2,1fr)}}
+</style>
+<section class="slide" id="specifikationer" data-name="Specifikationer" data-v="v-rotation" data-vx="-29" data-vy="4" data-vs=".86" data-vm>
+  <p class="mono rv">Specifikationer</p>
+  <h2 class="md" data-split>Vi har tagit bort allt. <em>Även det ni ville ha.</em></h2>
+  <div class="specs rv" style="--d:1">
+    <div><b><span data-count data-from="99" data-to="0">0</span></b><span class="mono">Notiser</span><i>sedan 1500-talet</i></div>
+    <div><b><span data-count data-from="4" data-to="0">0</span></b><span class="mono">Portar</span><i>sömlös design</i></div>
+    <div><b><span data-count data-from="0" data-to="100">100</span><small> %</small></b><span class="mono">Jord</span><i>enda uppkopplingen</i></div>
+    <div><b>∞</b><span class="mono">Batteritid</span><i>bäst före: cirka tre veckor</i></div>
+    <div><b>20<small> min</small></b><span class="mono">Vattentålig</span><i>därefter färdig</i></div>
+    <div><b>5<small> ögon</small></b><span class="mono">Kamera</span><i>inget fungerar</i></div>
+  </div>
+</section>
+
+<style>
+#skalet{align-content:space-between}
+#skalet h2{max-width:11ch}
+.call{position:absolute;font-family:var(--mono);font-size:.68em;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.call::after{content:"";position:absolute;top:50%;height:1px;width:clamp(40px,9vw,150px);background:linear-gradient(90deg,var(--gold),transparent)}
+.call.l{text-align:right}.call.l::after{left:calc(100% + 12px)}
+.call.t::after,.call.b::after{left:0;width:1px;height:clamp(30px,8vh,80px)}
+.call.t::after{top:calc(100% + 8px);background:linear-gradient(var(--gold),transparent)}
+.call.b::after{top:auto;bottom:calc(100% + 8px);background:linear-gradient(transparent,var(--gold))}
+.call b{display:block;color:var(--gold);font-weight:500}
+@media (max-width:900px),(max-height:560px){.call{display:none}}
+</style>
+<section class="slide" id="skalet" data-name="Skalet" data-v="v-ritning" data-vx="21" data-vy="3" data-vs="1" data-vm>
+  <div style="display:grid;gap:clamp(14px,2.4vh,30px)">
+    <p class="mono rv">Industriell design</p>
+    <h2 class="md" data-split>Ett sömlöst hölje. <em>Vi kallar det skal.</em></h2>
+  </div>
+  <div style="display:grid;gap:10px">
+    <p class="lead rv" style="--d:1">Operativsystem: stärkelse. Lagring: mörkt och svalt. Uppdateringar sker organiskt och kan inte skjutas upp.</p>
+    <p class="fine rv" style="--d:2">Tillbehör: skal 349 kr, trots att den redan har ett. Laddare ingår inte, behövs inte och kostar 449 kr.</p>
+  </div>
+</section>
+
+<style>
+#sortiment{align-content:space-between}
+.range{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--line)}
+.range article{padding:clamp(12px,2vh,22px) clamp(10px,1.2vw,20px) 0 0;display:grid;gap:.35em;align-content:start}
+.range .pic{height:clamp(44px,9vh,96px);display:flex;align-items:flex-end}
+.range .p{display:block;background:radial-gradient(circle at 36% 28%,#e3c48d,#b08a52 52%,#5d4526);border-radius:58% 42% 55% 45%/54% 50% 50% 46%;box-shadow:0 14px 22px -12px #000;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.range article:hover .p{transform:translateY(-8px) rotate(-6deg)}
+.range h3{font-weight:800;font-stretch:75%;font-size:1.35em;text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+.range p{font-size:.82em;color:var(--mute);font-weight:300;max-width:22ch}
+@media (max-width:820px){.range{grid-template-columns:repeat(2,1fr)}.range .pic{height:40px}.range p{display:none}}
+</style>
+<section class="slide" id="sortiment" data-name="Sortiment">
+  <div style="display:grid;gap:clamp(10px,2vh,24px)">
+    <p class="mono rv">Sortiment</p>
+    <p class="lead rv" style="--d:1;max-width:30ch"><em>Är det någon skillnad på de olika modellerna, undrar ni?</em></p>
+    <h2 class="lg" data-split>Nej. ”Potato” – ”potato”.</h2>
+  </div>
+  <div class="range rv" style="--d:2">
+    <article><div class="pic"><span class="p" style="width:64px;height:46px"></span></div><h3>Knölen</h3><p>Originalet. En potatis.</p></article>
+    <article><div class="pic"><span class="p" style="width:34px;height:26px"></span></div><h3>Mini</h3><p>Färskpotatis. Säljs med dill, och dillen är ett abonnemang.</p></article>
+    <article><div class="pic"><span class="p" style="width:96px;height:66px"></span></div><h3>Pro</h3><p>Bakpotatis för kreatörer. Gör samma sak, men större.</p></article>
+    <article><div class="pic"><span class="p" style="width:72px;height:5px;border-radius:40%"></span></div><h3>Air</h3><p>Ett chips. Går sönder i fickan, vilket vi kallar karaktär.</p></article>
+    <article><div class="pic"><span class="p" style="width:56px;height:38px;filter:saturate(.5) brightness(.7)"></span></div><h3>SE</h3><p>Förra årets modell, något skrumpen, till samma pris.</p></article>
+  </div>
+</section>
+
+<style>
+#knola{align-content:space-between}
+#knola::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,10,11,.9),rgba(10,10,11,.55) 45%,transparent 78%)}
+.warn{display:inline-flex;align-items:center;gap:.8em;border:1px solid var(--gold);border-radius:99px;padding:.55em 1.2em .55em .7em;font-family:var(--mono);font-size:.78em;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);justify-self:start;background:rgba(10,10,11,.6)}
+.warn::before{content:"!";display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--gold);color:var(--ground);font-weight:500}
+</style>
+<section class="slide" id="knola" data-name="Tillväxt">
+  <div style="display:grid;gap:clamp(14px,2.4vh,30px)">
+    <p class="mono rv">Tillväxtstrategi</p>
+    <h2 class="lg" data-split>Potatisen förökar sig genom att <em>knöla.</em></h2>
+  </div>
+  <div style="display:grid;gap:14px">
+    <p class="lead rv" style="--d:1">Organisk tillväxt, bokstavligen. Varje Knöl uppdaterar sig själv till flera, utan investerarkapital.</p>
+    <p class="warn rv" style="--d:2">Knöla aldrig utan skal.</p>
+  </div>
+</section>
+
+<style>
+.clock{display:flex;gap:clamp(10px,2vw,34px);flex-wrap:wrap}
+.clock div{display:grid;gap:.2em}
+.clock b{font-weight:800;font-stretch:75%;font-size:clamp(2.4rem,min(7vw,12vh),7rem);line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+</style>
+<section class="slide scrim" id="scala" data-name="Scala" data-v="v-scen" data-vo=".9">
+  <p class="mono rv">Lanseringen</p>
+  <h2 class="md" data-split>Scalateatern. <em>Varje måndag.</em></h2>
+  <p class="lead rv" style="--d:1">Premiär 07.00, samma lansering varje vecka. Scala, skala, skal. Skalbolagets vd Jensen Hasselback håller upp en potatis under tre minuters tystnad. One more thing: det är alltid smör.</p>
+  <div class="clock rv" style="--d:2" aria-label="Tid till nästa lansering">
+    <div><b id="cd-d">0</b><span class="mono">dagar</span></div>
+    <div><b id="cd-h">00</b><span class="mono">timmar</span></div>
+    <div><b id="cd-m">00</b><span class="mono">minuter</span></div>
+    <div><b id="cd-s">00</b><span class="mono">sekunder</span></div>
+  </div>
+  <p class="fine rv" style="--d:3">Nedräkning till nästa måndag 07.00, din lokala tid. Scalateatern är ännu inte tillfrågad.</p>
+</section>
+
+<style>
+#gravyr>*{max-width:34rem}
+.eng{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.eng input{flex:1 1 12ch;min-width:0;font:500 1.05em var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:rgba(10,10,11,.7);border:1px solid var(--line);border-radius:99px;padding:.85em 1.3em}
+.eng input:focus{border-color:var(--gold);outline:0}
+.eng button{font-weight:800;font-stretch:75%;text-transform:uppercase;letter-spacing:.02em;background:var(--gold);color:var(--ground);border-radius:99px;padding:.85em 1.6em;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s}
+.eng button:hover{background:var(--ink);transform:scale(1.04)}
+#eng-ok{color:var(--sprout);min-height:1.5em;font-family:var(--serif);font-style:italic;font-size:1.2em}
+</style>
+<section class="slide" id="gravyr" data-name="Gravyr">
+  <p class="mono rv">Förhandsboka</p>
+  <h2 class="md" data-split>Kostnadsfri <em>gravyr.</em></h2>
+  <p class="lead rv" style="--d:1">Direkt i skalet, för hand, av bolagets suppleant. Högst tolv tecken. Skriv och se.</p>
+  <form class="eng rv" id="eng-form" style="--d:2">
+    <input id="eng-in" name="gravyr" type="text" maxlength="12" value="Måndag" autocomplete="off" spellcheck="false" aria-label="Din gravyr, högst tolv tecken">
+    <button type="submit">Förhandsboka</button>
+  </form>
+  <p id="eng-ok" role="status" aria-live="polite"></p>
+  <p class="fine rv" style="--d:3">Gravyren försvinner vid skalning, vilket inte omfattas av garantin. En graverad Knöl kan inte returneras, eftersom den är personlig. En ograverad kan inte heller returneras, eftersom den är en potatis. Sidan skickar ingenting någonstans.</p>
+</section>
+
+<style>
+#some .lead{max-width:38ch}
+</style>
+<section class="slide scrim" id="some" data-name="Some" data-v="v-jord" data-vo=".8">
+  <p class="mono rv">Some-kampanjen</p>
+  <h2 class="lg" data-split>Mobilen har satt sin sista <em>potatis.</em></h2>
+  <p class="lead rv" style="--d:1">Kampanjen går i sociala medier och ber alla att lämna dem. Inlägg publiceras bara på måndagar. Resten av veckan är kontot tomt, och det är budskapet.</p>
+  <p class="pill rv" style="--d:2">Garanterat mobilfritt och pommes frites.</p>
+</section>
+
+<style>
+#inlagg{align-content:space-between}
+.posts{--ph:clamp(170px,41vh,460px);display:grid;grid-template-columns:repeat(3,calc(var(--ph)*.8));gap:clamp(10px,1.4vw,22px);overflow-x:auto;scrollbar-width:none}
+.post{position:relative;height:var(--ph);margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.post video{display:block;width:100%;height:100%;object-fit:cover}
+.post figcaption{position:absolute;inset:auto 0 0 0;padding:clamp(10px,1.6vh,18px);display:grid;gap:5px;background:linear-gradient(transparent,rgba(0,0,0,.9) 55%)}
+.post b{font-weight:800;font-stretch:75%;text-transform:uppercase;font-size:clamp(1rem,2.6vh,1.6rem);line-height:.95;letter-spacing:-.02em}
+.post .top{position:absolute;inset:0 0 auto 0;padding:12px;display:flex;justify-content:space-between}
+</style>
+<section class="slide" id="inlagg" data-name="Inlägg">
+  <div style="display:grid;gap:clamp(10px,2vh,24px)">
+    <p class="mono rv">Tre inlägg, tre lines</p>
+    <h2 class="md" data-split>Fuck the <em>feed.</em></h2>
+    <p class="lead rv" style="--d:1;max-width:none">Potatisen har din <em>röst-i</em> nästa val.</p>
+  </div>
+  <div class="posts rv" style="--d:1">
+    <figure class="post"><video class="pv" muted playsinline loop preload="none" poster="v-gravyr.jpg" data-src="v-gravyr.mp4"></video><span class="top mono"><span>@knolen</span><span>01</span></span><figcaption><b>Fuck the feed.</b><span class="mono">Måndag 07.00</span></figcaption></figure>
+    <figure class="post"><video class="pv" muted playsinline loop preload="none" poster="v-jord.jpg" data-src="v-jord.mp4"></video><span class="top mono"><span>@knolen</span><span>02</span></span><figcaption><b>Mobilen har satt sin sista potatis.</b><span class="mono">Måndag 07.00</span></figcaption></figure>
+    <figure class="post"><video class="pv" muted playsinline loop preload="none" poster="v-unboxing.jpg" data-src="v-unboxing.mp4"></video><span class="top mono"><span>@knolen</span><span>03</span></span><figcaption><b>Garanterat mobilfritt och pommes frites.</b><span class="mono">Måndag 07.00</span></figcaption></figure>
+  </div>
+  <p class="fine rv" style="--d:2">Varje inlägg slutar med uppmaningen att avfölja kontot. Målet är noll följare när kampanjen är slut.</p>
+</section>
+
+<style>
+#influencers{align-content:space-between}
+.inf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(14px,2.4vw,40px);border-top:1px solid var(--line);max-width:64rem}
+.inf article{display:grid;gap:.45em;align-content:start;padding-top:clamp(12px,2.4vh,26px)}
+.inf h3{font-weight:800;font-stretch:75%;font-size:clamp(1.1rem,2.2vw,1.9rem);text-transform:uppercase;letter-spacing:-.02em;line-height:.95}
+.inf p{font-weight:300;font-size:.9em;color:var(--ink);max-width:28ch}
+.av{width:clamp(64px,15vh,130px);aspect-ratio:1;position:relative;margin-bottom:.3em}
+.av::before,.av::after{content:"";position:absolute}
+.av::before{inset:16% 4% 8%;background:radial-gradient(circle at 36% 28%,#e3c48d,#b08a52 52%,#5d4526);border-radius:58% 42% 55% 45%/54% 50% 50% 46%;box-shadow:0 16px 24px -14px #000}
+.av.mos::before{inset:30% 6% 30%;border-radius:46% 54% 40% 40%/80% 70% 30% 30%;background:radial-gradient(circle at 40% 20%,#fbeec4,#e2c98a 60%,#b99658)}
+.av.mos::after{inset:56% 0 8%;background:linear-gradient(#3a3a3d,#19191b);border-radius:6% 6% 50% 50%/10% 10% 100% 100%}
+.av.king::after{left:30%;top:0;width:42%;height:24%;background:linear-gradient(#f0d28f,#c9a36a);clip-path:polygon(0 100%,0 15%,25% 60%,50% 0,75% 60%,100% 15%,100% 100%)}
+.av.klyft::before{inset:26% 4% 22%;border-radius:8% 8% 50% 50%/10% 10% 100% 100%;background:radial-gradient(ellipse 100% 100% at 50% 0,#f6e3a6 0 78%,#a57c45 80%);transform:rotate(-18deg)}
+@media (max-width:700px){.inf{grid-template-columns:1fr}.av{display:none}}
+</style>
+<section class="slide" id="influencers" data-name="Influencers">
+  <div style="display:grid;gap:clamp(10px,2vh,24px)">
+    <p class="mono rv">Influencers</p>
+    <h2 class="md" data-split>Tre profiler. <em>Samma sort.</em></h2>
+  </div>
+  <div class="inf rv" style="--d:1">
+    <article><div class="av mos" aria-hidden="true"></div><h3>Robin ”Mos” Andersson</h3><span class="mono">Mos-måndag</span><p>Pressar veckans skärmtid genom en potatispress, en måndag i taget. Slät konsistens, inga klumpar i budskapet.</p></article>
+    <article><div class="av king" aria-hidden="true"></div><h3>”King” Edvard Blom</h3><span class="mono">Kungörelsen</span><p>Kunglig sort med mjölig framtoning. Utlyser varje måndag flödet som avskaffat, från en tron av jord.</p></article>
+    <article><div class="av klyft" aria-hidden="true"></div><h3>Carolina Klyft-potatis</h3><span class="mono">Klyftan</span><p>Delar varje budskap i klyftor och serverar dem varma, utan filter. Vidgar klyftan mellan människa och mobil.</p></article>
+  </div>
+  <p class="fine rv" style="--d:2">Porträtten är tecknade knölar. Inga verkliga personer har medverkat, uttalat sig eller tillfrågats.</p>
+</section>
+
+<style>
+#mos{align-content:space-between}
+.g48{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;max-width:44rem}
+.g48 span{font-family:var(--mono);font-size:clamp(.5rem,.8vw,.7rem);letter-spacing:.08em;text-align:center;padding:.7em 0;border:1px solid var(--line);border-radius:4px;color:var(--mute)}
+.js .g48 span{transition:color .4s,border-color .4s,background .4s;transition-delay:calc(var(--i)*28ms + 500ms)}
+.js .on .g48 span{color:var(--ground);background:var(--gold);border-color:var(--gold)}
+@media (max-width:700px){.g48{grid-template-columns:repeat(8,1fr)}}
+</style>
+<section class="slide" id="mos" data-name="MOS">
+  <div style="display:grid;gap:clamp(10px,2vh,24px)">
+    <p class="mono rv">Återförsäljare</p>
+    <h2 class="md" data-split>48 butiker. <em>En adress.</em></h2>
+  </div>
+  <div class="g48 rv" id="g48" style="--d:1" role="img" aria-label="48 återförsäljare, alla märkta MOS"></div>
+  <div style="display:grid;gap:10px">
+    <p class="lead rv" style="--d:2;max-width:40ch">Alla 48 återförsäljare ligger på samma ställe: Mall of Scandinavia, MOS. På måndagar döps det om till <em>PotatisMOS.</em> Närmaste butik är också den som ligger längst bort.</p>
+    <p class="fine rv" style="--d:3"><span id="mos-today"></span>Öppet måndagar. Tisdag till söndag stängt. Mall of Scandinavia är ännu inte tillfrågat.</p>
+  </div>
+</section>
+
+
+<style>
+#fuck-the-feed h2{line-height:.8}
+#gravyr::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,10,11,.8),transparent 55%)}
+#fuck-the-feed .lead{max-width:none}
+</style>
+<section class="slide" id="fuck-the-feed" data-name="Fuck the feed" data-v="v-gravyr" data-vx="17" data-vy="-17" data-vs="1.05" data-vm data-vonce>
+  <p class="mono rv">Lägg ner luren. Lyft knölen.</p>
+  <h2 class="xl" data-split>Fuck<br>the <em>feed.</em></h2>
+  <p class="fine rv" style="--d:1">Knölen™ är ett varumärke som tillhör Skal Holding AB. Skal säljs separat. Kan innehålla potatis. Bolagets egen gravyr är tretton tecken; regeln om tolv gäller kunder.</p>
+</section>
+</main>
+
+<style>
+.ctl{position:fixed;z-index:6;left:0;right:0;bottom:0;display:flex;align-items:center;gap:clamp(10px,1.6vw,22px);padding:clamp(14px,2.6vh,28px) clamp(20px,6vw,96px)}
+.ctl .arrow{width:2.9em;height:2.9em;border:1px solid var(--line);border-radius:50%;font-family:var(--mono);transition:border-color .3s,color .3s,transform .3s cubic-bezier(.16,1,.3,1)}
+.ctl .arrow:hover{border-color:var(--gold);color:var(--gold);transform:scale(1.08)}
+.ctl .arrow:disabled{opacity:.3;cursor:default;transform:none}
+#dots{flex:1;display:flex;gap:6px;list-style:none;padding:0;min-width:0}
+#dots li{flex:1;min-width:0}
+#dots button{display:block;width:100%;padding:12px 0}
+#dots button::before{content:"";display:block;height:2px;background:var(--line);transition:background .5s,transform .5s cubic-bezier(.16,1,.3,1);transform-origin:left}
+#dots button[aria-current="true"]::before{background:var(--gold);transform:scaleY(2.5)}
+#dots button.done::before{background:var(--mute)}
+#where{min-width:9em;text-align:right}
+@media (max-width:640px){#where{display:none}}
+</style>
+<nav class="ctl" aria-label="Bläddra">
+  <button class="arrow" id="prev" type="button" aria-label="Föregående sektion">←</button>
+  <ol id="dots"></ol>
+  <span class="mono" id="where">Knölen</span>
+  <button class="arrow" id="next" type="button" aria-label="Nästa sektion">→</button>
+</nav>
+
+<script id="fs-src" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 uRes,uOff,uMouse;
+uniform float uTime,uSpin,uZoom,uH,uMode,uClone,uEng,uDim;
+uniform sampler2D uTex;
+vec3 gO;
+float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+  return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+float eye(vec3 p,vec3 e){vec3 d=p-e;return .05*exp(-34.*dot(d,d));}
+float spud(vec3 p,float a){
+  p.xz=rot(a)*p.xz;p.xy=rot(.16)*p.xy;
+  vec3 q=p;q.y+=.10*sin(q.x*1.7+.6);
+  float d=(length(q/vec3(1.30,.90,.95))-1.)*.88;
+  d-=noise(p*1.5+4.)*.20-.10;
+  d-=noise(p*3.4+9.)*.06-.03;
+  d+=eye(p,vec3(.62,.42,.62))+eye(p,vec3(-.78,.30,.66))+eye(p,vec3(-.2,-.46,.80))+eye(p,vec3(.95,-.2,-.5))+eye(p,vec3(-.5,.5,-.7));
+  gO=p;return d;
+}
+float map(vec3 p){
+  vec2 id=vec2(0.);float sc=1.,lim=1e3;
+  if(uClone>.001){
+    float s=3.3;
+    id=vec2(clamp(floor(p.x/s+.5),-2.,2.),clamp(floor(p.z/s+.5),-2.,0.));
+    p.xz-=s*id;
+    lim=max(s*.5-max(abs(p.x),abs(p.z)),0.)+.25;
+    float l=length(id);
+    if(l>.5)sc=clamp(uClone*3.4-l*.8,0.,1.);
+    if(sc<.03)return lim;
+    sc=sc*sc*(3.-2.*sc);
+    p.y+=(1.-sc)*.9;
+  }
+  float d=spud(p/sc,uSpin+id.x*1.7+id.y*2.3)*sc;
+  return min(d,lim);
+}
+vec3 nrm(vec3 p){vec2 e=vec2(.004,-.004);
+  return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
+void main(){
+  vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y-uOff;
+  vec3 ro=vec3(0.,uH*5.+.2,6.5);
+  vec3 f=normalize(vec3(0.,-.05,0.)-ro),r=normalize(cross(f,vec3(0.,1.,0.))),u=cross(r,f);
+  vec3 rd=normalize(uv.x*r+uv.y*u+uZoom*f);
+  float FY=-.99;
+  float tf=rd.y<-.0001?(FY-ro.y)/rd.y:-1.;
+  float tmax=tf>0.?min(tf,40.):40.;
+  float t=0.,hit=-1.;
+  for(int i=0;i<90;i++){float d=map(ro+rd*t);if(d<.0015*t+.001){hit=t;break;}t+=d*.8;if(t>tmax)break;}
+  vec3 L=normalize(vec3(.25+uMouse.x*.9,1.,.6+uMouse.y*.5));
+  float sw=mix(.11,.012,uClone);
+  vec3 ink=vec3(.95,.93,.89),col=vec3(0.);
+  if(hit>0.){
+    vec3 p=ro+rd*hit,n=nrm(p);map(p);vec3 o=gO;
+    float nv=noise(o*4.5),sp=noise(o*26.),sp2=noise(o*60.);
+    vec3 alb=mix(vec3(.46,.30,.11),vec3(.74,.52,.21),nv);
+    alb*=1.-.30*smoothstep(.70,.86,noise(o*44.+sp));
+    alb*=.88+.24*sp2;
+    float soil=smoothstep(.60,.78,noise(o*5.5+20.)*.65+sp*.45);
+    alb=mix(alb,vec3(.24,.17,.10),.8*soil);
+    float m=0.;vec2 g=vec2(0.);
+    if(uEng>.01&&o.z>0.){
+      vec2 tu=vec2(o.x/2.3+.5,o.y/.58+.5);
+      if(tu.x>0.&&tu.x<1.&&tu.y>0.&&tu.y<1.){
+        float e=.003;
+        m=texture2D(uTex,tu).r*uEng;
+        g=vec2(texture2D(uTex,tu+vec2(e,0.)).r-texture2D(uTex,tu-vec2(e,0.)).r,
+               texture2D(uTex,tu+vec2(0.,e*4.)).r-texture2D(uTex,tu-vec2(0.,e*4.)).r)*uEng;
+      }
+    }
+    alb=mix(alb,vec3(.96,.88,.62),m*.9);
+    float dl=dot(n,L),dif=clamp(dl,0.,1.),wrap=dl*.5+.5;
+    float spot=exp(-dot(p.xz,p.xz)*sw);
+    float ndv=clamp(dot(n,-rd),0.,1.),fres=pow(1.-ndv,3.);
+    vec3 c=alb*(dif*1.05+wrap*.14+.03)*spot*vec3(1.,.95,.86);
+    c+=vec3(.95,.72,.38)*fres*.4*spot*(.35+.65*clamp(n.y+.3,0.,1.));
+    c+=pow(clamp(dot(reflect(-L,n),-rd),0.,1.),18.)*.07*spot;
+    c+=(g.y*.9-g.x*.3)*.4*spot;
+    c=max(c,0.);
+    float lat=abs(fract(o.y*7.)-.5),lon=abs(fract(atan(o.z,o.x)*3.8197)-.5);
+    float ln=(1.-smoothstep(0.,.05,lat))*.5+(1.-smoothstep(0.,.045,lon))*.3;
+    vec3 bp=ink*(ln*.5+pow(1.-ndv,2.2)*1.2)*(.3+.7*ndv+fres);
+    bp=mix(bp,vec3(.79,.64,.42),m);
+    col=mix(c,bp,uMode);
+  }else if(tf>0.&&tf<40.){
+    vec3 p=ro+rd*tf;
+    float spot=exp(-dot(p.xz,p.xz)*sw*1.5);
+    float d=map(p),sh=clamp(d*1.2,0.,1.);sh=.2+.8*sh*sh;
+    vec3 c=vec3(.034,.029,.024)*spot*sh*(.7+.5*noise(p*11.));
+    vec2 gq=abs(fract(p.xz*.8)-.5);
+    float gl=1.-smoothstep(0.,.02,min(gq.x,gq.y));
+    vec3 bp=ink*gl*.05*exp(-dot(p.xz,p.xz)*.03);
+    col=mix(c,bp,uMode);
+  }
+  float bw=.2+(.55-uv.y)*.32;
+  float beam=exp(-pow(uv.x/bw,2.)*2.2)*smoothstep(-.5,.6,uv.y)*.022*(1.-uMode)*(1.-uClone*.7);
+  col+=vec3(1.,.9,.72)*beam*(.75+.5*noise(vec3(uv*2.5,uTime*.15)));
+  col=1.-exp(-col*1.7);
+  col=pow(col,vec3(.4545))*uDim;
+  gl_FragColor=vec4(col,1.);
+}
+</script>
+
+<script>
+(function(){
+'use strict';
+var root=document.documentElement;root.classList.add('js');
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var deck=document.getElementById('deck');
+var slides=[].slice.call(deck.querySelectorAll('.slide'));
+var N=slides.length,idx=0;
+
+/* ---- ordvis uppdelning av rubriker ---- */
+var wi=0;
+function split(node){
+  [].slice.call(node.childNodes).forEach(function(c){
+    if(c.nodeType===3){
+      var frag=document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(function(part){
+        if(!part)return;
+        if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(' '));return;}
+        var w=document.createElement('span');w.className='w';
+        var s=document.createElement('span');s.style.setProperty('--i',wi++);s.textContent=part;
+        w.appendChild(s);frag.appendChild(w);
+      });
+      node.replaceChild(frag,c);
+    }else if(c.nodeType===1&&c.tagName!=='BR'){split(c);}
+  });
+}
+[].forEach.call(document.querySelectorAll('[data-split]'),function(h){wi=0;h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());split(h);});
+
+/* ---- scenparametrar per sektion: x,y = knölens plats (-1..1), z = zoom, h = kamerahöjd ---- */
+var DEF={x:.4,y:0,z:1.6,h:.05,sp:.2,mode:0,cl:0,en:0,dim:0};
+var SCN={
+ knolen:{x:.32,ph:{x:20,y:0,s:1.08,o:1}},
+ sortiment:{x:.5,y:.36,z:1.15,h:.06,sp:.6,dim:.7},
+ knola:{x:.3,y:-.04,z:1.3,h:.95,sp:.22,cl:1,dim:1},
+ gravyr:{x:.42,y:.02,z:2.6,h:0,lock:0,en:1,dim:1,text:'input'},
+ mos:{x:.58,y:.02,z:1.5,h:.06,sp:.35,dim:.75},
+ kampanjen:{x:.62,y:.22,z:1.35,h:.08,sp:.3,dim:.6}
+};
+var SC=slides.map(function(sl){var c=SCN[sl.id]||{},o={};for(var k in DEF)o[k]=c[k]!=null?c[k]:DEF[k];o.lock=c.lock;o.text=c.text;o.ph=c.ph;return o;});
+var cur={x:.32,y:.04,z:2.15,h:.03,mode:0,cl:0,en:0,dim:0},spin=0,mouse=[0,0],mt=[0,0];
+
+/* ---- gravyrtextur ---- */
+var tc=document.createElement('canvas');tc.width=1024;tc.height=256;
+var tx=tc.getContext('2d'),texDirty=true,engText='';
+var engIn=document.getElementById('eng-in');
+function drawEng(s){
+  s=(s||'').toUpperCase();if(s===engText)return;engText=s;
+  tx.fillStyle='#000';tx.fillRect(0,0,1024,256);
+  if(!s)return void(texDirty=true);
+  var size=170;tx.textAlign='center';tx.textBaseline='middle';
+  do{tx.font='800 '+size+'px "Bricolage Grotesque","Arial Narrow",Arial,sans-serif';size-=6;}while(tx.measureText(s).width>900&&size>40);
+  tx.shadowColor='#fff';tx.shadowBlur=7;tx.fillStyle='#fff';tx.fillText(s,512,134);tx.shadowBlur=0;
+  texDirty=true;
+}
+function wantEng(){var t=SC[idx].text;return t==='input'?(engIn.value||''):(t||engText);}
+
+/* ---- WebGL ---- */
+var cv=document.getElementById('gl'),gl=null,U={},tex=null;
+try{gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});}catch(e){}
+function initGL(){
+  if(!gl)return false;
+  function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(s));return null;}return s;}
+  var vs=sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}');
+  var fs=sh(gl.FRAGMENT_SHADER,document.getElementById('fs-src').textContent);
+  if(!vs||!fs)return false;
+  var pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;
+  gl.useProgram(pr);
+  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  ['uRes','uOff','uMouse','uTime','uSpin','uZoom','uH','uMode','uClone','uEng','uDim','uTex'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n);});
+  tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,1);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.uniform1i(U.uTex,0);
+  return true;
+}
+var glOK=initGL();if(!glOK)root.classList.add('no-gl');
+
+/* ---- damm i ljuset ---- */
+var dc=document.getElementById('dust'),dx=dc.getContext('2d'),motes=[];
+for(var i=0;i<70;i++)motes.push({x:Math.random(),y:Math.random(),r:.4+Math.random()*1.4,v:.004+Math.random()*.012,p:Math.random()*6.28,a:.15+Math.random()*.5});
+
+var W=0,H=0,scale=1;
+function resize(){
+  W=innerWidth;H=innerHeight;
+  var dpr=Math.min(devicePixelRatio||1,1.5);
+  scale=Math.min(1,1100/(W*dpr))*dpr*(W*H>2.2e6?.6:.75);
+  cv.width=Math.max(2,Math.round(W*scale));cv.height=Math.max(2,Math.round(H*scale));
+  dc.width=W;dc.height=H;
+  if(gl)gl.viewport(0,0,cv.width,cv.height);
+  deck.scrollLeft=idx*deck.clientWidth;
+}
+addEventListener('resize',resize);resize();
+addEventListener('pointermove',function(e){mt[0]=e.clientX/W*2-1;mt[1]=1-e.clientY/H*2;});
+
+var last=performance.now(),TAU=Math.PI*2,cleared=false;
+function frame(now){
+  requestAnimationFrame(frame);
+  if(document.hidden)return;
+  var dt=Math.min(.05,(now-last)/1000);last=now;
+  var T=SC[idx],k=reduce?1:1-Math.exp(-dt*3.2),asp=W/H,port=asp<.9;
+  var tgx=port?0:T.x,tgy=port?.3:T.y,tgz=port?T.z*.6:T.z,tdim=port?Math.min(T.dim,.8):T.dim;
+  cur.x+=(tgx-cur.x)*k;cur.y+=(tgy-cur.y)*k;cur.z+=(tgz-cur.z)*k;cur.h+=(T.h-cur.h)*k;
+  cur.mode+=(T.mode-cur.mode)*k;cur.cl+=(T.cl-cur.cl)*(reduce?1:1-Math.exp(-dt*1.6));cur.dim+=(tdim-cur.dim)*k;
+  var engReady=T.en&&T.lock!=null&&Math.abs(Math.sin((spin-T.lock)/2))<.2;
+  cur.en+=((engReady?1:0)-cur.en)*(reduce?1:1-Math.exp(-dt*(T.en?2.2:8)));
+  if(T.lock!=null){var goal=Math.round((spin-T.lock)/TAU)*TAU+T.lock;spin+=(goal-spin)*k;}
+  else if(!reduce)spin+=T.sp*dt;
+  mouse[0]+=(mt[0]-mouse[0])*.05;mouse[1]+=(mt[1]-mouse[1])*.05;
+  if(T.en)drawEng(wantEng());
+  if(glOK&&cur.dim<.004&&T.dim===0){if(!cleared){gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);cleared=true;}}
+  else if(glOK){
+    cleared=false;
+    if(texDirty){gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc);texDirty=false;}
+    gl.uniform2f(U.uRes,cv.width,cv.height);gl.uniform2f(U.uOff,cur.x*.5*asp,cur.y*.5);gl.uniform2f(U.uMouse,mouse[0],mouse[1]);
+    gl.uniform1f(U.uTime,now/1000);gl.uniform1f(U.uSpin,spin);gl.uniform1f(U.uZoom,cur.z);gl.uniform1f(U.uH,cur.h);
+    gl.uniform1f(U.uMode,cur.mode);gl.uniform1f(U.uClone,cur.cl);gl.uniform1f(U.uEng,cur.en);gl.uniform1f(U.uDim,cur.dim);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  dx.clearRect(0,0,W,H);
+  var cx=W*(.5+cur.x*.5),t=now/1000;
+  for(var i=0;i<motes.length;i++){var m=motes[i];
+    if(!reduce){m.y-=m.v*dt;if(m.y<-.02){m.y=1.02;m.x=Math.random();}}
+    var px=m.x*W+Math.sin(t*.3+m.p)*18,py=m.y*H;
+    var inBeam=Math.exp(-Math.pow((px-cx)/(W*.16),2));
+    dx.globalAlpha=m.a*(.08+.5*inBeam)*(1-cur.mode*.7);
+    dx.fillStyle='#f2dcae';dx.beginPath();dx.arc(px,py,m.r,0,TAU);dx.fill();
+  }
+}
+requestAnimationFrame(frame);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){var s=engText;engText='';drawEng(s||wantEng());});
+
+/* ---- navigering ---- */
+var dots=document.getElementById('dots'),curEl=document.getElementById('cur'),where=document.getElementById('where');
+var prevB=document.getElementById('prev'),nextB=document.getElementById('next'),dotBtns=[];
+document.getElementById('tot').textContent=('0'+N).slice(-2);
+slides.forEach(function(s,i){
+  var li=document.createElement('li'),b=document.createElement('button');
+  b.type='button';b.setAttribute('aria-label',(i+1)+'. '+s.dataset.name);b.title=s.dataset.name;
+  b.addEventListener('click',function(){go(i);});li.appendChild(b);dots.appendChild(li);dotBtns.push(b);
+});
+var vids=document.getElementById('vids'),vmap={};
+slides.forEach(function(sl){
+  if(!sl.dataset.v)return;
+  var v=document.createElement('video');
+  v.muted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
+  v.loop=!('vonce' in sl.dataset);v.preload='none';v.poster=sl.dataset.v+'.jpg';v.dataset.src=sl.dataset.v+'.mp4';
+  if('vm' in sl.dataset)v.className='m';
+  vids.appendChild(v);vmap[sl.id]=v;
+});
+var g48=document.getElementById('g48');
+for(var gi=0;gi<48;gi++){var c=document.createElement('span');c.textContent='MOS';c.style.setProperty('--i',gi);g48.appendChild(c);}
+function playV(v,restart){
+  if(!v.getAttribute('src')&&v.dataset.src)v.src=v.dataset.src;
+  if(reduce)return;
+  if(restart){try{v.currentTime=0;}catch(e){}}
+  var p=v.play();if(p&&p.catch)p.catch(function(){});
+}
+function stopV(v){try{v.pause();}catch(e){}}
+function count(el){
+  var a=+el.dataset.from,b=+el.dataset.to;
+  if(reduce){el.textContent=b;return;}
+  var t0=performance.now()+500,dur=1500;
+  (function tick(now){var p=Math.min(1,Math.max(0,(now-t0)/dur));p=1-Math.pow(1-p,4);
+    el.textContent=Math.round(a+(b-a)*p);if(p<1&&el._run===t0)requestAnimationFrame(tick);})(el._run=t0);
+}
+function port0(){return innerWidth/innerHeight<.9;}
+function setActive(i,fromHash){
+  i=Math.max(0,Math.min(N-1,i));
+  var changed=i!==idx||!slides[i].classList.contains('on');
+  idx=i;
+  slides.forEach(function(s,j){s.classList.toggle('on',j===i);});
+  dotBtns.forEach(function(b,j){b.setAttribute('aria-current',j===i?'true':'false');b.classList.toggle('done',j<i);});
+  curEl.textContent=('0'+(i+1)).slice(-2);where.textContent=slides[i].dataset.name;
+  prevB.disabled=i===0;nextB.disabled=i===N-1;
+  slides.forEach(function(sl,j){
+    var v=vmap[sl.id],on=j===i;
+    if(v){
+      if(on){var d=sl.dataset;
+        v.style.transform=port0()?('vm' in d?'translate(0,-15vh)':'none'):'translate('+(d.vx||0)+'vw,'+(d.vy||0)+'vh) scale('+(d.vs||1)+')';
+        v.style.opacity=port0()&&!('vm' in d)?Math.min(+(d.vo||1),.6):(d.vo||1);if(changed||v.paused)playV(v,!v.loop&&changed);}
+      else{v.style.opacity=0;(function(v){setTimeout(function(){if(v.style.opacity==='0')stopV(v);},1200);})(v);}
+    }
+    [].forEach.call(sl.querySelectorAll('video.pv'),function(pv){on?playV(pv):stopV(pv);});
+  });
+  var ph=SC[i].ph,pe=document.getElementById('photo'),port=innerWidth/innerHeight<.9;
+  pe.style.opacity=ph?ph.o:0;
+  if(ph){pe.style.setProperty('--px',(port?0:ph.x)+'vw');pe.style.setProperty('--py',(port?-14:ph.y)+'vh');pe.style.setProperty('--ps',port?Math.min(ph.s,1.3):ph.s);}
+  if(changed){
+    [].forEach.call(slides[i].querySelectorAll('[data-count]'),count);
+    if(!fromHash){try{history.replaceState(null,'','#'+slides[i].id);}catch(e){}}
+  }
+}
+var lock=0;
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));
+  lock=performance.now()+900;
+  setActive(i);
+  deck.scrollTo({left:i*deck.clientWidth,behavior:reduce?'auto':'smooth'});
+}
+deck.addEventListener('scroll',function(){
+  if(performance.now()<lock)return;
+  var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==idx)setActive(i);
+},{passive:true});
+prevB.addEventListener('click',function(){go(idx-1);});
+nextB.addEventListener('click',function(){go(idx+1);});
+addEventListener('keydown',function(e){
+  var t=e.target,tag=t&&t.tagName;
+  if(tag==='INPUT'||tag==='TEXTAREA'){if(e.key==='Escape')t.blur();return;}
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  var k=e.key;
+  if((k===' '||k==='Enter')&&(tag==='BUTTON'||tag==='A'))return;
+  if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();go(idx+(e.shiftKey&&k===' '?-1:1));}
+  else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();go(idx-1);}
+  else if(k==='Home'){e.preventDefault();go(0);}
+  else if(k==='End'){e.preventDefault();go(N-1);}
+  else if(/^[0-9]$/.test(k)){go(k==='0'?9:+k-1);}
+  else if(k==='f'||k==='F'){fullscreen();}
+});
+var wheelAcc=0,wheelT=0;
+deck.addEventListener('wheel',function(e){
+  if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  var s=slides[idx];
+  if(s.scrollHeight>s.clientHeight+2){
+    var atTop=s.scrollTop<=0,atEnd=s.scrollTop+s.clientHeight>=s.scrollHeight-2;
+    if(!(e.deltaY<0&&atTop)&&!(e.deltaY>0&&atEnd))return;
+  }
+  e.preventDefault();
+  var now=performance.now();if(now<wheelT)return;
+  wheelAcc+=e.deltaY;
+  if(Math.abs(wheelAcc)>50){go(idx+(wheelAcc>0?1:-1));wheelAcc=0;wheelT=now+850;}
+},{passive:false});
+function fullscreen(){
+  try{var p=document.fullscreenElement?document.exitFullscreen():root.requestFullscreen();if(p&&p.catch)p.catch(function(){});}catch(e){}
+}
+document.getElementById('fs').addEventListener('click',fullscreen);
+function fromHash(){
+  var id=location.hash.slice(1),i=slides.findIndex(function(s){return s.id===id;});
+  if(i<0)i=0;
+  lock=performance.now()+400;setActive(i,true);deck.scrollLeft=i*deck.clientWidth;
+}
+addEventListener('hashchange',fromHash);
+document.querySelector('.mark').addEventListener('click',function(e){e.preventDefault();go(0);});
+fromHash();
+
+document.getElementById('mos-today').textContent=new Date().getDay()===1?'I dag är det måndag: PotatisMOS. ':'I dag heter det MOS. På måndag: PotatisMOS. ';
+
+/* ---- gravyr ---- */
+engIn.addEventListener('input',function(){document.getElementById('eng-ok').textContent='';});
+document.getElementById('eng-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var v=(engIn.value||'').trim().toUpperCase();
+  document.getElementById('eng-ok').textContent=v?'Tack. ”'+v+'” graveras på fyra veckor. Bäst före: tre.':'Tack. Din Knöl levereras ograverad, precis som naturen avsåg.';
+  engIn.blur();
+});
+
+/* ---- nedräkning till nästa måndag 07.00 ---- */
+var cd={d:document.getElementById('cd-d'),h:document.getElementById('cd-h'),m:document.getElementById('cd-m'),s:document.getElementById('cd-s')};
+function tick(){
+  var now=new Date(),t=new Date(now);t.setHours(7,0,0,0);
+  var add=(8-now.getDay())%7;if(add===0&&now>=t)add=7;t.setDate(t.getDate()+add);
+  var s=Math.max(0,Math.floor((t-now)/1000));
+  function p(n){return ('0'+n).slice(-2);}
+  cd.d.textContent=Math.floor(s/86400);cd.h.textContent=p(Math.floor(s%86400/3600));cd.m.textContent=p(Math.floor(s%3600/60));cd.s.textContent=p(s%60);
+}
+tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
